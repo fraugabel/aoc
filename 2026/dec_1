@@ -1,0 +1,33 @@
+from math import prod
+
+file = "puzzle_input_1"
+
+def sort_ids(id_list):
+    most_1=[]
+    id_count = 0 
+    for i in range(0,len(id_list)-1):
+        id_count = id_list.count(id_list[i])
+        if id_count > 1:
+             most_1.append((id_list[i], id_count))
+          
+    #print(most_1)
+    most_2=list(set(most_1))
+    #print(most_2)
+    most_3=sorted(most_2, key=lambda p: p[1], reverse=True)
+    #print(most_3)
+    most_4=most_3[:3]
+    return most_4
+
+def multiply(most):
+    result = prod(p[0] for p in most)
+    return result
+
+
+with open(file) as f:
+    ids = [int(line) for line in f]
+
+print(ids)
+most= sort_ids(ids)
+
+print(most)
+print(multiply(most))
