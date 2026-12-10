@@ -1,0 +1,31 @@
+#roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+#612345
+
+
+file = "puzzle_input_2"
+origin= {'r':6,'o':1,'y':2,'g':3,'b':4,'v':5}
+
+def calc_dist(org, inp):
+  sum_dist=0
+  dist=0
+  for i in range(0,len(inp)):
+    if i == 0:
+      # nimm distanz inp[i] und org[0]
+        if inp[i] in org:
+          dist = org[inp[i]]
+          print(f"& buchstabe {inp[i]} und zahl {dist}")
+    else:
+      # nimm distanz inp[i] und inp[i-1]
+      if inp[i] in org:
+        dist = org[inp[i]] - org[inp[i-1]]
+      if dist <= 0:
+        dist+=6          
+      print(f" buchstabe {inp[i]} und zahl {dist} ")
+    sum_dist+= dist
+    print(sum_dist)  
+  return sum_dist
+
+with open(file) as f:
+  input=list(f.read().strip())
+  print(input)
+  print(calc_dist(origin,input))
