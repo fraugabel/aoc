@@ -1,0 +1,36 @@
+# lies zeile für zeile ein,
+# wenn anzahl von #%2=0 in zeile zähle punkte zwischen #
+import re
+file = "test_input_3"
+
+
+
+def calc_dots (input, rauts):
+    print(input)
+    sliced=re.split(r"(?=#)", input)
+    dotcount=[]
+    print(sliced)
+    for sl in sliced:
+        if '#' in sl:
+            if rauts>0 and rauts%2 == 0:
+                dotcount.append(sl.count('.'))
+                print(dotcount)                
+            rauts-=1
+    return dotcount
+
+  
+
+with open(file) as f:   
+    linecount=sum(1 for lines in f)
+    print(f"linecount {linecount}")
+    dots=[]
+    f.seek(0)
+    for line in f:
+        rauts=line.count('#')
+        linecount-=1
+        print(f"rauts {rauts}")
+        if rauts > 0 and rauts%2 == 0:
+            dots.append(calc_dots(line, rauts)) 
+            print(dots)
+            rauts-=1
+        print(f"lines {linecount}: {dots}")

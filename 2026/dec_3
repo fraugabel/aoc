@@ -1,0 +1,40 @@
+# lies zeile für zeile ein,
+# wenn anzahl von #%2=0 in zeile zähle punkte zwischen #
+import re
+file = "test_input_3"
+
+def get_diffs (input):
+    for line in input:
+        print(line[1])
+        diffs= [None] * (len(line[1]))
+        
+        for i in range(0,len(line[1])):
+            for x in line[1]:
+                y=line[1][i]
+                print(f"{i} x y {x} {y}")
+                z= int(x) - int(y)
+                print(f"result {z}")
+                if not z < 0: 
+                    diffs[i]=z
+        print(f"diffs {diffs}")
+
+with open(file) as f:   
+    linecount=sum(1 for lines in f)
+    print(f"linecount {linecount}")
+    
+    f.seek(0)
+    posy=0
+    sys=[]
+    
+    for line in f:
+        symcount=len(line)
+        rauts=line.count('#')
+        linecount-=1
+        posx = [i for i, z in enumerate(line) if z == "#"]
+        #print(f"line {posy}: {posx}")
+
+        sys.append([posy,posx])            
+        posy+=1
+    print(sys)
+    get_diffs(sys)
+    # kalkuliere alle abstände von rauten von links nach rechts
